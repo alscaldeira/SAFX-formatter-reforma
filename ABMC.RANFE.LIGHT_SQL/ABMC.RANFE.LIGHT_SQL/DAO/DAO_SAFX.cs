@@ -20,6 +20,7 @@ namespace ABMC.RANFE.LIGHT_SQL.DAO
                 {
                     cmd.CommandText = Comando;// "SAFX07";
                     cmd.CommandType = CommandType.Text;
+                    cmd.CommandTimeout = 300;
 
                     using (var reader = cmd.ExecuteReader())
                     {
