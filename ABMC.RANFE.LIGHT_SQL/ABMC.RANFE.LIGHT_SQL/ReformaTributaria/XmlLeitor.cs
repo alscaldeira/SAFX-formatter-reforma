@@ -168,6 +168,17 @@ namespace ABMC.RANFE.LIGHT_SQL.ReformaTributaria
                 nota.Participante = ParticipanteDest(dest);
                 nota.Participante.Papel = XmlNota.PapelCliente;
             }
+            else if (cnpjDest.Length == 0 && cnpjEmit.Length > 0)
+            {
+                // entrada emitida pelo próprio estabelecimento para destinatário sem
+                // CNPJ (exterior com idEstrangeiro, ou pessoa física): o destinatário
+                // não identifica o estabelecimento, o emitente sim. Sem isso a nota
+                // lançava exceção e derrubava a Reforma do lote inteiro.
+                nota.CnpjEstab = cnpjEmit;
+                nota.MovtoEs = "4"; // Entrada própria, outros motivos legais
+                nota.Participante = ParticipanteDest(dest);
+                nota.Participante.Papel = XmlNota.PapelCliente;
+            }
             else
             {
                 nota.CnpjEstab = cnpjDest;

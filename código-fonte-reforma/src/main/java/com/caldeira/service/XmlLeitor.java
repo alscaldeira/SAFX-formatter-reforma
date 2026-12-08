@@ -153,6 +153,14 @@ final class XmlLeitor {
             nota.movtoES = "9"; // Documento de Saída
             nota.participante = participanteDest(dest);
             nota.participante.papel = XmlNota.PAPEL_CLIENTE;
+        } else if (cnpjDest.isEmpty() && !cnpjEmit.isEmpty()) {
+            // entrada emitida pelo próprio estabelecimento para destinatário sem
+            // CNPJ (exterior com idEstrangeiro, ou pessoa física): o emitente
+            // identifica o estabelecimento.
+            nota.cnpjEstab = cnpjEmit;
+            nota.movtoES = "4"; // Entrada própria, outros motivos legais
+            nota.participante = participanteDest(dest);
+            nota.participante.papel = XmlNota.PAPEL_CLIENTE;
         } else {
             nota.cnpjEstab = cnpjDest;
             if (cnpjDest.equals(cnpjEmit)) {
