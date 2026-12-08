@@ -303,11 +303,11 @@ else
          inner join INT_NFE_LINHA as B			on A.id = b.id_controle
          inner join INT_NFE_LINHA_IMP_ICMS as C	on b.id_controle = c.id_controle and b.ID = c.id_linha
          inner join int_nfe_nota_emit as G		on A.id = g.id_controle
-         inner join INT_NFE_LINHA_IMP_PIS as E	on A.id = e.id_controle
-         inner join INT_NFE_LINHA_IMP_COFINS as F on A.id = f.id_controle
-		 left join INT_NFE_LINHA_IMP_IPI as h on A.id = h.id_controle
+         inner join (select distinct id_controle, TAG_PISALIQ_PPIS, TAG_PISALIQ_VBC, TAG_PISALIQ_VPIS from INT_NFE_LINHA_IMP_PIS) as E on A.id = e.id_controle
+         inner join (select distinct id_controle, TAG_COFINSALIQ_PCOFINS, TAG_COFINSALIQ_VBC, TAG_COFINSALIQ_VCOFINS from INT_NFE_LINHA_IMP_COFINS) as F on A.id = f.id_controle
+		 left join (select distinct id_controle, TAG_IPINT_CST from INT_NFE_LINHA_IMP_IPI) as h on A.id = h.id_controle
 		 inner join INT_NFE_NOTA_DEST  as x  on A.id = x.id_controle
 		 inner join INT_NFE_NOTA_TOTAIS as y on a.id = y.ID_CONTROLE
-		 left join INT_NFE_NOTA_TRANSP_VOL as z on a.ID = z.ID_CONTROLE
+		 left join (select distinct id_controle, INFNFE_TRANSP_VOL_PESOL from INT_NFE_NOTA_TRANSP_VOL) as z on a.ID = z.ID_CONTROLE
 ORDER BY NUM_DOCFIS, B.INFNFE_DET_NITEM
 	

@@ -363,10 +363,10 @@ FROM    INT_NFE_CONTROLE    as A
         inner join INT_NFE_NOTA_TOTAIS as B on A.id = b.id_controle
         inner join INT_NFE_NOTA_DEST  as C  on A.id = c.id_controle
         inner join INT_NFE_NOTA_EMIT as  D  on A.id = d.id_controle
-		inner join INT_NFE_LINHA_IMP_PIS as E on A.id = e.id_controle
-		inner join INT_NFE_LINHA_IMP_COFINS  as F  on A.id = f.id_controle
-		inner join INT_NFE_LINHA_IMP_ICMS as G on A.id = g.id_controle
-		inner join INT_NFE_LINHA as H on A.id = H.id_controle
+		inner join (select distinct id_controle, TAG_PISALIQ_CST, TAG_PISALIQ_PPIS, TAG_PISALIQ_VBC, TAG_PISALIQ_VPIS, TAG_PISNT_CST from INT_NFE_LINHA_IMP_PIS) as E on A.id = e.id_controle
+		inner join (select distinct id_controle, TAG_COFINSALIQ_CST, TAG_COFINSALIQ_PCOFINS, TAG_COFINSALIQ_VBC, TAG_COFINSALIQ_VCOFINS, TAG_COFINSNT_CST from INT_NFE_LINHA_IMP_COFINS) as F on A.id = f.id_controle
+		inner join (select distinct id_controle, TAG_ORIG, TAG_CST from INT_NFE_LINHA_IMP_ICMS) as G on A.id = g.id_controle
+		inner join (select distinct id_controle, INFNFE_DET_PROD_CFOP from INT_NFE_LINHA) as H on A.id = H.id_controle
 		left join INT_NFE_NOTA_TRANSP as i on A.id = i.id_controle
 
 		
